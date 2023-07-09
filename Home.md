@@ -26,11 +26,11 @@ The NoCode ML project is a web-based application that allows users to perform ma
 
 ### Upload a Dataset
 
-To get started, navigate to the application and click on the "Upload file" option. This will open a page where you can drag and drop your dataset file or use the file uploader to select a file from your computer. The supported file formats are CSV, Excel, and Excelx.
+To get started with the NoCode ML project, you need to upload a dataset. Navigate to the application and click on the "Upload file" option. This will open a page where you can drag and drop your dataset file or use the file uploader to select a file from your computer. The supported file formats are CSV, Excel, and Excelx.
 
 ### Preprocessing Data
 
-Once the dataset is uploaded, you will be presented with options to preprocess the data. You can choose to select columns, specify a target column for prediction, and select a machine learning model. These options are important for configuring the ML pipeline for your dataset.
+Once the dataset is uploaded, you will be presented with options to preprocess the data. This step is important for preparing the dataset for machine learning tasks. The preprocessing options include selecting columns, specifying a target column for prediction, and selecting a machine learning model. These options help configure the ML pipeline for your dataset.
 
 ## Model Training
 
@@ -38,13 +38,19 @@ Once the dataset is uploaded, you will be presented with options to preprocess t
 
 The "Select Columns" option allows you to choose the columns from your dataset that will be used as input features for the machine learning model. By default, all columns are selected. You can uncheck columns that are not relevant to your analysis or prediction task. This helps in reducing noise and improving the efficiency of the model.
 
+The corresponding code for the column selection feature can be found in the `index.html` file within the `<div id="df-column">` section. It dynamically generates checkboxes for each column in the dataset, allowing the user to select or deselect columns.
+
 ### Choosing a Target Column
 
 The "Choose Target Column" option is used to specify the column from your dataset that represents the target variable you want to predict. This column should contain the values you want the machine learning model to learn and make predictions on. It is essential for supervised learning tasks. Selecting an appropriate target column is crucial for accurate predictions.
 
+The code for the target column selection feature can also be found in the `index.html` file within the `<select id="select-col">` element. It populates the dropdown list with the available column names, allowing the user to choose the target column.
+
 ### Selecting a Machine Learning Model
 
 The "Select Machine Learning Model" option enables you to choose a specific machine learning algorithm for training the model. The available options will be listed, and you can select the one that best suits your task. Each model has its own strengths and weaknesses, so it's important to understand the characteristics of different models and choose the one that aligns with your problem statement.
+
+The code for the model selection feature can be found in the `index.html` file within the `<select id="select-model">` element. It populates the dropdown list with the available machine learning model options, allowing the user to choose the model.
 
 ## Model Evaluation
 
@@ -54,13 +60,19 @@ After training the machine learning model, the application will evaluate its per
 
 MAE measures the average absolute difference between the predicted values and the actual values. It provides an understanding of how far off the predictions are from the true values. A lower MAE indicates better model performance.
 
+The code for calculating and displaying the MAE can be found in the `process.html` file within the `<div id="result">` section. The MAE value is retrieved from the model evaluation results and displayed using the `<span id="mae">` element.
+
 ### Mean Squared Error (MSE)
 
 MSE calculates the average of the squared differences between the predicted values and the actual values. It amplifies the impact of large errors and is commonly used in regression tasks. A lower MSE indicates better model performance.
 
+The code for calculating and displaying the MSE can be found in the `process.html` file within the `<div id="result">` section. The MSE value is retrieved from the model evaluation results and displayed using the `<span id="mse">` element.
+
 ### Root Mean Squared Error (RMSE)
 
 RMSE is the square root of the MSE and provides a more interpretable measure of the model's performance. It represents the standard deviation of the prediction errors and is often used to assess the accuracy of regression models. A lower RMSE indicates better model performance.
+
+The code for calculating and displaying the RMSE can be found in the `process.html` file within the `<div id="result">` section. The RMSE value is retrieved from the model evaluation results and displayed using the `<span id="rmse">` element.
 
 ## Project Management
 
@@ -69,6 +81,8 @@ The NoCode ML project utilizes the Tabler Dashboard framework to provide a user-
 ### Using Tabler Dashboard
 
 The Tabler Dashboard provides a comprehensive overview of the project's status and progress. It includes features like creating milestones, labeling tasks, and managing collaborators. It also allows for easy navigation between different sections of the project.
+
+The code for integrating the Tabler Dashboard into the project can be found in the `dashboard.html` file. It includes the necessary CSS and JavaScript files from the Tabler Dashboard framework to render the dashboard interface.
 
 ## Challenges and Considerations
 
@@ -84,4 +98,5 @@ While the NoCode ML project simplifies the process of performing machine learnin
 
 ## Conclusion
 
-The NoCode ML project empowers users to perform machine learning tasks without writing code, making it accessible to a wider audience. By leveraging the user-friendly interface and the power of machine learning algorithms, users can analyze datasets, train models, and evaluate their performance effortlessly. This wiki serves as a guide to help users navigate and utilize the features of the NoCode ML project effectively while considering the associated challenges and considerations.
+The NoCode ML project empowers usersto perform machine learning tasks without writing code, making it accessible to a wider audience. By leveraging the user-friendly interface and the power of machine learning algorithms, users can analyze datasets, train models, and evaluate their performance effortlessly. This wiki serves as a guide to help users navigate and utilize the features of the NoCode ML project effectively while considering the associated challenges and considerations.
+
